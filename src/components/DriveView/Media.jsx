@@ -18,7 +18,7 @@ import { askAiPrompt, askAiSegments } from './askAi';
 import SwitchLoading from '../utils/SwitchLoading';
 import { bufferVideo } from '../../timeline/playback';
 import Colors from '../../colors';
-import { ContentCopy, InfoOutline, ShareIcon, WarningIcon } from '../../icons';
+import { ContentCopy, InfoOutline, OpenInNew, ShareIcon, WarningIcon } from '../../icons';
 import { deviceIsOnline, deviceOnCellular, getSegmentNumber } from '../../utils';
 import { currentOffset } from '../../timeline';
 import { stringifyQuery } from '../../utils/query';
@@ -827,19 +827,22 @@ class Media extends Component {
       this.setState({ askAiMenu: null });
     };
     return [
-      <MenuItem key="chatgpt" component="a" href={ `https://chatgpt.com/?q=${q}` } target="_blank" rel="noopener" onClick={ onClick('chatgpt') }>
+      <MenuItem className="gap-2" key="chatgpt" component="a" href={ `https://chatgpt.com/?q=${q}` } target="_blank" rel="noopener" onClick={ onClick('chatgpt') }>
         Ask ChatGPT
+        <OpenInNew aria-hidden="true" className="ml-auto !h-4 !w-4" />
       </MenuItem>,
-      <MenuItem key="claude" component="a" href={ `https://claude.ai/new?q=${q}` } target="_blank" rel="noopener" onClick={ onClick('claude') }>
+      <MenuItem className="gap-2" key="claude" component="a" href={ `https://claude.ai/new?q=${q}` } target="_blank" rel="noopener" onClick={ onClick('claude') }>
         Ask Claude
+        <OpenInNew aria-hidden="true" className="ml-auto !h-4 !w-4" />
       </MenuItem>,
       typeof navigator.share !== 'undefined' && (
         <MenuItem key="share" onClick={ () => { onClick('share')(); navigator.share({ text: prompt }).catch(() => {}); } }>
           Share to app...
         </MenuItem>
       ),
-      <MenuItem key="copy" onClick={ () => { onClick('copy')(); navigator.clipboard?.writeText(prompt); } }>
+      <MenuItem className="gap-2" key="copy" onClick={ () => { onClick('copy')(); navigator.clipboard?.writeText(prompt); } }>
         Copy prompt
+        <ContentCopy aria-hidden="true" className="ml-auto !h-4 !w-4" />
       </MenuItem>,
     ];
   }

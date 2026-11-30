@@ -41,6 +41,12 @@ export const ContentCopy = (props) => (
   </SvgIcon>
 );
 
+export const OpenInNew = (props) => (
+  <SvgIcon {...props} viewBox="0 0 24 24">
+    <path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7Zm5 16H5V5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6Z" />
+  </SvgIcon>
+);
+
 export const Download = (props) => (
   <SvgIcon {...props} viewBox="0 0 24 24">
     <path d="m12 16.175-4.825-4.825 1.075-1.075 3 3V4h1.5v9.275l3-3 1.075 1.075L12 16.175ZM5.5 20q-.6 0-1.05-.45T4 18.5v-3.575h1.5V18.5h13v-3.575H20V18.5q0 .6-.45 1.05T18.5 20h-13Z" />
