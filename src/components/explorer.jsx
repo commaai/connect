@@ -26,17 +26,6 @@ import NoDeviceUpsell from './DriveView/NoDeviceUpsell';
 import Referrals from './Referrals';
 
 const styles = (theme) => ({
-  app: {
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  window: {
-    background: '#1D2225',
-    display: 'flex',
-    flexDirection: 'column',
-    flex: 1,
-  },
   modal: {
     position: 'absolute',
     padding: theme.spacing.unit * 2,
@@ -223,7 +212,7 @@ class ExplorerApp extends Component {
     };
 
     return (
-      <div className={classes.app}>
+      <div className="flex min-h-screen flex-col">
         { bodyTeleopOpen ? (
           <BodyTeleop onClose={ this.closeBodyTeleop } />
         ) : (
@@ -242,7 +231,7 @@ class ExplorerApp extends Component {
               handleDrawerStateChanged={this.handleDrawerStateChanged}
               style={ drawerStyles }
             />
-            <div className={ classes.window } style={ containerStyles }>
+            <div className="flex flex-1 flex-col bg-canvas" style={ containerStyles }>
               { referralsOpen
                 ? <Referrals profile={profile} onBack={() => dispatch(push(dongleId ? `/${dongleId}` : '/'))} />
                 : noDevicesUpsell

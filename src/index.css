@@ -11,6 +11,10 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --color-canvas: #1d2225;
+  --color-panel-muted: #272d30;
+  --color-panel: #30373b;
+
   --animate-fadein: fadein 0.25s;
   --breakpoint-xxs: 360px;
   --breakpoint-xs: 480px;
@@ -42,7 +46,7 @@
 
 :root {
   color-scheme: dark;
-  background: #1D2225;
+  background: var(--color-canvas);
 }
 
 html {
@@ -58,7 +62,7 @@ html {
 }
 
 body {
-  background: #1D2225;
+  background: var(--color-canvas);
   font-family: 'Inter', sans-serif;
   overflow-y: scroll;
   margin: 0;

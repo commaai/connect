@@ -58,7 +58,7 @@ const AccountMenu = ({
   return (
     <>
       <div className="fixed inset-0 z-40" onClick={onClose} />
-      <div className="absolute right-0 mt-1 z-50 w-56 sm:w-64 rounded bg-[#30373B] shadow-lg overflow-hidden">
+      <div className="absolute right-0 mt-1 z-50 w-56 sm:w-64 rounded bg-panel shadow-lg overflow-hidden">
         <div className="flex flex-col items-start gap-2 px-4 pt-3 pb-4">
           <span className="font-bold text-white">{profile.email}</span>
           <span className="text-xs text-[#ffffff66]">{profile.user_id}</span>

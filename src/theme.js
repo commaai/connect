@@ -14,7 +14,7 @@ const theme = createMuiTheme({
     },
     MuiPaper: {
       root: {
-        backgroundColor: '#30373B',
+        backgroundColor: 'var(--color-panel)',
       },
     },
     MuiDrawer: {

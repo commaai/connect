@@ -15,7 +15,7 @@ import Timeline from '../Timeline';
 
 const styles = () => ({
   drive: {
-    background: 'linear-gradient(to bottom, #30373B 0%, #1D2225 100%)',
+    background: 'linear-gradient(to bottom, var(--color-panel) 0%, var(--color-canvas) 100%)',
     borderTop: '1px solid rgba(255, 255, 255, .05)',
     borderRadius: 8,
     display: 'flex',

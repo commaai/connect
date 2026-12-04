@@ -46,7 +46,7 @@ const NotificationsDialog = ({ open, onAllow, onDismiss }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="notifications-title"
-      className={`fixed inset-0 z-[1400] overflow-y-auto overscroll-contain bg-[#1D2225] ${
+      className={`fixed inset-0 z-[1400] overflow-y-auto overscroll-contain bg-canvas ${
         leaving
           ? 'pointer-events-none opacity-0 transition-opacity duration-[250ms] ease-in'
           : 'animate-[fadein_0.5s_ease-out_0.3s_backwards]'

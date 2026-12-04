@@ -36,7 +36,7 @@ const styles = () => ({
     bottom: -8,
     background: '#e6ebee',
     color: '#4a5861',
-    border: '3px solid #1d2225',
+    border: '3px solid var(--color-canvas)',
     borderRadius: 99,
     padding: '1px 10px',
     fontSize: 11,
