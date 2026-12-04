@@ -5,21 +5,25 @@ import { push } from 'connected-react-router';
 import { primeNav } from '../../actions';
 import Notification from '../Notification';
 
-// Change the campaign ID to make a new referral promotion appear again.
+// Change a campaign ID to make its promotion appear again.
 const REFERRAL_DISMISSAL_KEY = 'referrals-09-02-2026';
 
+const usePersistentDismissal = (key) => {
+  const [dismissed, setDismissed] = useState(() => window.localStorage.getItem(key) === 'true');
+  const dismiss = () => {
+    setDismissed(true);
+    window.localStorage.setItem(key, 'true');
+  };
+  return [dismissed, dismiss];
+};
+
 const Promotions = ({ device, dispatch }) => {
-  const [showReferral, setShowReferral] = useState(
-    () => window.localStorage.getItem(REFERRAL_DISMISSAL_KEY) !== 'true',
-  );
+  const [referralDismissed, dismissReferral] = usePersistentDismissal(REFERRAL_DISMISSAL_KEY);
   const [primeDismissed, setPrimeDismissed] = useState(false);
 
   if (!device.is_owner) return null;
 
-  const dismissReferral = () => {
-    setShowReferral(false);
-    window.localStorage.setItem(REFERRAL_DISMISSAL_KEY, 'true');
-  };
+  const showReferral = !referralDismissed;
   const showPrime = !device.prime && !primeDismissed;
 
   return (
