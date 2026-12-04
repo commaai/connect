@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import dayjs from 'dayjs';
 
-import { withStyles, Grid, Typography } from '@material-ui/core';
+import { Grid, Typography } from '@material-ui/core';
 
 import { pushTimelineRange } from '../../actions';
 import { fetchEvents, fetchLocations } from '../../actions/cached';
@@ -13,51 +13,11 @@ import { formatDriveDuration, filterRegularClick } from '../../utils';
 import { isMetric, KM_PER_MI } from '../../utils/conversions';
 import Timeline from '../Timeline';
 
-const styles = () => ({
-  drive: {
-    background: 'linear-gradient(to bottom, var(--color-panel) 0%, var(--color-canvas) 100%)',
-    borderTop: '1px solid rgba(255, 255, 255, .05)',
-    borderRadius: 8,
-    display: 'flex',
-    flexDirection: 'column',
-    marginBottom: 12,
-    overflow: 'hidden',
-    padding: 0,
-    transition: 'background .2s',
-    textDecoration: 'none',
-    '&:hover': {},
-  },
-  driveHeader: {
-    alignItems: 'center',
-  },
-  driveHeaderIntro: {
-    display: 'flex',
-  },
-  driveGridItem: {
-    flexGrow: 1,
-  },
-  driveGridItemRightAlign: {
-    textAlign: 'right',
-  },
-  driveHeaderIntroSmall: {
-    justifyContent: 'center',
-  },
-  driveArrow: {
-    color: Colors.grey500,
-    height: '100%',
-    marginLeft: '25%',
-    width: 32,
-  },
-  firstLine: {
-    fontWeight: 600,
-  },
-});
-
 const DriveListItem = (props) => {
   const el = useRef();
   const [isVisible, setVisible] = useState(false);
   const windowWidth = useWindowWidth();
-  const { classes, dispatch, drive } = props;
+  const { dispatch, drive } = props;
 
   useEffect(() => {
     const onScroll = () => {
@@ -117,37 +77,37 @@ const DriveListItem = (props) => {
   return (
     <a
       key={drive.fullname}
-      className={`${classes.drive} DriveEntry`}
+      className="DriveEntry flex flex-col overflow-hidden mb-3 rounded-lg border-t border-white/5 bg-linear-to-b/srgb from-panel to-canvas no-underline"
       ref={el}
       href={`/${drive.dongle_id}/${drive.log_id}`}
       onClick={onClick}
     >
-      <div className={classes.driveHeader} style={!small ? { padding: '18px 32px' } : { padding: 18 }}>
+      <div style={!small ? { padding: '18px 32px' } : { padding: 18 }}>
         {drive.demo_title ? (
           <div className="mb-3 w-fit rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white/80">
             {drive.demo_title}
           </div>
         ) : null}
         <Grid container>
-          <div className={classes.driveGridItem} style={gridStyle.date}>
-            <Typography className={classes.firstLine}>{startDate}</Typography>
+          <div className="grow" style={gridStyle.date}>
+            <Typography className="font-semibold">{startDate}</Typography>
             <Typography>{`${startTime} to ${endTime}`}</Typography>
           </div>
-          <div className={`${classes.driveGridItem} ${small && classes.driveGridItemRightAlign}`} style={gridStyle.dur}>
-            <Typography className={classes.firstLine}>{duration}</Typography>
+          <div className={small ? 'grow text-right' : 'grow'} style={gridStyle.dur}>
+            <Typography className="font-semibold">{duration}</Typography>
             <Typography>{distance}</Typography>
           </div>
-          <div className={classes.driveGridItem} style={gridStyle.origin}>
-            <Typography className={classes.firstLine}>{drive.startLocation?.place}</Typography>
+          <div className="grow" style={gridStyle.origin}>
+            <Typography className="font-semibold">{drive.startLocation?.place}</Typography>
             <Typography>{drive.startLocation?.details}</Typography>
           </div>
-          <div className={`${classes.driveGridItem} ${small && classes.driveGridItemRightAlign}`} style={gridStyle.dest}>
-            <Typography className={classes.firstLine}>{drive.endLocation?.place}</Typography>
+          <div className={small ? 'grow text-right' : 'grow'} style={gridStyle.dest}>
+            <Typography className="font-semibold">{drive.endLocation?.place}</Typography>
             <Typography>{drive.endLocation?.details}</Typography>
           </div>
           {!small && (
-            <div className={classes.driveGridItem} style={gridStyle.arrow}>
-              <RightArrow className={classes.driveArrow} />
+            <div className="grow" style={gridStyle.arrow}>
+              <RightArrow className="h-full w-8 ml-[25%]" style={{ color: Colors.grey500 }} />
             </div>
           )}
         </Grid>
@@ -161,4 +121,4 @@ const DriveListItem = (props) => {
   );
 };
 
-export default connect(() => ({}))(withStyles(styles)(DriveListItem));
+export default connect(() => ({}))(DriveListItem);
