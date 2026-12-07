@@ -56,6 +56,34 @@ const styles = () => ({
       borderRight: 'none',
     },
   },
+  mediaOptionsRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    '@media (max-width: 600px)': {
+      flexWrap: 'nowrap',
+      border: '1px solid rgba(255,255,255,.1)',
+      borderRadius: 50,
+    },
+    '& $mediaOptions': {
+      '@media (max-width: 600px)': {
+        display: 'contents',
+      },
+    },
+    '& $mediaOption': {
+      '@media (max-width: 600px)': {
+        flexGrow: 1,
+        borderRight: '1px solid rgba(255,255,255,.1)',
+        paddingLeft: '0.25em',
+        paddingRight: '0.25em',
+        whiteSpace: 'nowrap',
+      },
+    },
+    '& > :last-child > $mediaOption:last-child': {
+      '@media (max-width: 600px)': {
+        borderRight: 'none',
+      },
+    },
+  },
   mediaOptionText: {
     fontSize: '0.75em',
     fontWeight: 500,
@@ -540,7 +568,7 @@ class Media extends Component {
     const { inView, clipsSupported } = this.state;
     return (
       <>
-        <div className="flex flex-wrap">
+        <div className={classes.mediaOptionsRow}>
           { !showMapAlways && (
             <div className={classes.mediaOptions}>
               <div
