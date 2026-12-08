@@ -56,38 +56,77 @@ const styles = () => ({
       borderRight: 'none',
     },
   },
+  mediaOptionText: {
+    fontSize: '0.75em',
+    fontWeight: 500,
+    textAlign: 'center',
+  },
   mediaOptionsRow: {
     display: 'flex',
     flexWrap: 'wrap',
     '@media (max-width: 600px)': {
       flexWrap: 'nowrap',
-      border: '1px solid rgba(255,255,255,.1)',
-      borderRadius: 50,
+      alignItems: 'center',
     },
-    '& $mediaOptions': {
+  },
+  viewTabs: {
+    '@media (max-width: 600px)': {
+      border: 'none',
+      borderRadius: 0,
+      borderBottom: '1px solid rgba(255,255,255,.1)',
+    },
+  },
+  viewTab: {
+    '@media (max-width: 600px)': {
+      minHeight: 0,
+      minWidth: 0,
+      padding: '6px 8px',
+      marginBottom: -1,
+      borderRight: 'none',
+      borderBottom: '2px solid transparent',
+    },
+    '@media (max-width: 339px)': {
+      padding: '6px',
+    },
+    '&.selected': {
       '@media (max-width: 600px)': {
-        display: 'contents',
+        borderBottom: '2px solid white',
       },
     },
-    '& $mediaOption': {
+    '& $mediaOptionText': {
       '@media (max-width: 600px)': {
-        flexGrow: 1,
-        borderRight: '1px solid rgba(255,255,255,.1)',
-        paddingLeft: '0.25em',
-        paddingRight: '0.25em',
-        whiteSpace: 'nowrap',
-      },
-    },
-    '& > :last-child > $mediaOption:last-child': {
-      '@media (max-width: 600px)': {
-        borderRight: 'none',
+        fontSize: 13,
       },
     },
   },
-  mediaOptionText: {
-    fontSize: '0.75em',
-    fontWeight: 500,
-    textAlign: 'center',
+  menuOptions: {
+    '& $mediaOption': {
+      '@media (max-width: 600px)': {
+        minHeight: 24,
+        minWidth: 0,
+        padding: '0 7px',
+      },
+      '@media (max-width: 339px)': {
+        padding: '0 5px',
+      },
+    },
+    '& $mediaOptionText': {
+      '@media (max-width: 600px)': {
+        fontSize: 11,
+        whiteSpace: 'nowrap',
+      },
+    },
+  },
+  wideOnly: {
+    '@media (max-width: 299px)': {
+      display: 'none',
+    },
+  },
+  narrowOnly: {
+    display: 'none',
+    '@media (max-width: 299px)': {
+      display: 'inline',
+    },
   },
   menuLoading: {
     position: 'absolute',
@@ -570,16 +609,16 @@ class Media extends Component {
       <>
         <div className={classes.mediaOptionsRow}>
           { !showMapAlways && (
-            <div className={classes.mediaOptions}>
+            <div className={`${classes.mediaOptions} ${classes.viewTabs}`}>
               <div
-                className={classes.mediaOption}
+                className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.VIDEO ? 'selected' : ''}`}
                 style={inView !== MediaType.VIDEO ? { opacity: 0.6 } : {}}
                 onClick={() => this.setState({ inView: MediaType.VIDEO })}
               >
                 <Typography className={classes.mediaOptionText}>Video</Typography>
               </div>
               <div
-                className={classes.mediaOption}
+                className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.MAP ? 'selected' : ''}`}
                 style={inView !== MediaType.MAP ? { opacity: 0.6 } : { }}
                 onClick={() => this.setState({ inView: MediaType.MAP })}
               >
@@ -587,7 +626,7 @@ class Media extends Component {
               </div>
             </div>
           )}
-          <div className={`${classes.mediaOptions} ml-auto`}>
+          <div className={`${classes.mediaOptions} ${classes.menuOptions} ml-auto`}>
             {clipsSupported && <Tooltip title={deviceIsOnline(device) ? '' : 'Device offline'} placement="top">
               <div
                 className={classes.mediaOption}
@@ -610,7 +649,7 @@ class Media extends Component {
               aria-haspopup="true"
               onClick={ (ev) => this.setState({ moreInfoMenu: ev.target }) }
             >
-              <Typography className={classes.mediaOptionText}>More info</Typography>
+              <Typography className={classes.mediaOptionText}><span className={classes.wideOnly}>More info</span><span className={classes.narrowOnly}>More</span></Typography>
             </div>
             <div
               className={classes.mediaOption}
