@@ -640,6 +640,13 @@ class Media extends Component {
             <div
               className={classes.mediaOption}
               aria-haspopup="true"
+              onClick={ (ev) => this.setState({ askAiMenu: ev.target, askAiOffset: currentOffset() }) }
+            >
+              <Typography className={classes.mediaOptionText}>Ask AI</Typography>
+            </div>
+            <div
+              className={classes.mediaOption}
+              aria-haspopup="true"
               onClick={ (ev) => this.setState({ downloadMenu: ev.target }) }
             >
               <Typography className={classes.mediaOptionText}>Files</Typography>
@@ -650,13 +657,6 @@ class Media extends Component {
               onClick={ (ev) => this.setState({ moreInfoMenu: ev.target }) }
             >
               <Typography className={classes.mediaOptionText}><span className={classes.wideOnly}>More info</span><span className={classes.narrowOnly}>More</span></Typography>
-            </div>
-            <div
-              className={classes.mediaOption}
-              aria-haspopup="true"
-              onClick={ (ev) => this.setState({ askAiMenu: ev.target, askAiOffset: currentOffset() }) }
-            >
-              <Typography className={classes.mediaOptionText}>Ask AI</Typography>
             </div>
           </div>
         </div>
