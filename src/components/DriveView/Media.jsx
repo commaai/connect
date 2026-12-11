@@ -49,6 +49,10 @@ const styles = () => ({
     minWidth: '2.75em',
     paddingLeft: '0.9375em',
     paddingRight: '0.9375em',
+    '@media (max-width: 600px)': {
+      paddingLeft: '0.625em',
+      paddingRight: '0.625em',
+    },
     '&.disabled': {
       cursor: 'default',
     },
@@ -60,6 +64,9 @@ const styles = () => ({
     fontSize: '0.75em',
     fontWeight: 500,
     textAlign: 'center',
+  },
+  viewTabs: {
+    overflow: 'hidden',
   },
   viewTab: {
     padding: '0 0.5em',
@@ -558,7 +565,7 @@ class Media extends Component {
       <>
         <div className="flex flex-wrap">
           { !showMapAlways && (
-            <div className={classes.mediaOptions}>
+            <div className={`${classes.mediaOptions} ${classes.viewTabs}`}>
               <div
                 className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.VIDEO ? 'selected' : ''}`}
                 onClick={() => this.setState({ inView: MediaType.VIDEO })}
