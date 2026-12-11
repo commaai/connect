@@ -18,7 +18,7 @@ import { askAiPrompt, askAiSegments } from './askAi';
 import SwitchLoading from '../utils/SwitchLoading';
 import { bufferVideo } from '../../timeline/playback';
 import Colors from '../../colors';
-import { ContentCopy, InfoOutline, OpenInNew, ShareIcon, WarningIcon } from '../../icons';
+import { ContentCopy, InfoOutline, MapIcon, OpenInNew, ShareIcon, Videocam, WarningIcon } from '../../icons';
 import { deviceIsOnline, deviceOnCellular, getSegmentNumber } from '../../utils';
 import { currentOffset } from '../../timeline';
 import { stringifyQuery } from '../../utils/query';
@@ -35,12 +35,12 @@ const styles = () => ({
     display: 'flex',
     width: 'max-content',
     alignItems: 'center',
-    border: '1px solid rgba(255,255,255,.1)',
+    backgroundColor: 'rgba(255,255,255,.06)',
     borderRadius: 50,
   },
   mediaOption: {
     alignItems: 'center',
-    borderRight: '1px solid rgba(255,255,255,.1)',
+    position: 'relative',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
@@ -49,11 +49,21 @@ const styles = () => ({
     minWidth: '2.75em',
     paddingLeft: '0.9375em',
     paddingRight: '0.9375em',
+    '@media (max-width: 600px)': {
+      paddingLeft: '0.625em',
+      paddingRight: '0.625em',
+    },
     '&.disabled': {
       cursor: 'default',
     },
-    '&:last-child': {
-      borderRight: 'none',
+    '& + &::before': {
+      content: '""',
+      position: 'absolute',
+      left: 0,
+      top: '25%',
+      height: '50%',
+      width: 1,
+      backgroundColor: 'rgba(255,255,255,.12)',
     },
   },
   mediaOptionText: {
@@ -61,72 +71,22 @@ const styles = () => ({
     fontWeight: 500,
     textAlign: 'center',
   },
-  mediaOptionsRow: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    '@media (max-width: 600px)': {
-      flexWrap: 'nowrap',
-      alignItems: 'center',
-    },
-  },
   viewTabs: {
-    '@media (max-width: 600px)': {
-      border: 'none',
-      borderRadius: 0,
-      borderBottom: '1px solid rgba(255,255,255,.1)',
-    },
+    padding: 3,
+    gap: 2,
   },
   viewTab: {
-    '@media (max-width: 600px)': {
-      minHeight: 0,
-      minWidth: 0,
-      padding: '6px 8px',
-      marginBottom: -1,
-      borderRight: 'none',
-      borderBottom: '2px solid transparent',
-    },
-    '@media (max-width: 339px)': {
-      padding: '6px',
-    },
-    '&.selected': {
-      '@media (max-width: 600px)': {
-        borderBottom: '2px solid white',
-      },
-    },
-    '& $mediaOptionText': {
-      '@media (max-width: 600px)': {
-        fontSize: 13,
-      },
-    },
-  },
-  menuOptions: {
-    '& $mediaOption': {
-      '@media (max-width: 600px)': {
-        minHeight: 24,
-        minWidth: 0,
-        padding: '0 7px',
-      },
-      '@media (max-width: 339px)': {
-        padding: '0 5px',
-      },
-    },
-    '& $mediaOptionText': {
-      '@media (max-width: 600px)': {
-        fontSize: 11,
-        whiteSpace: 'nowrap',
-      },
-    },
-  },
-  wideOnly: {
-    '@media (max-width: 299px)': {
+    borderRadius: 50,
+    minHeight: 'calc(2em - 6px)',
+    '& + &::before': {
       display: 'none',
     },
-  },
-  narrowOnly: {
-    display: 'none',
-    '@media (max-width: 299px)': {
-      display: 'inline',
+    '&.selected': {
+      backgroundColor: 'rgba(255,255,255,.16)',
     },
+  },
+  viewTabIcon: {
+    fontSize: '1.125em',
   },
   menuLoading: {
     position: 'absolute',
@@ -607,26 +567,24 @@ class Media extends Component {
     const { inView, clipsSupported } = this.state;
     return (
       <>
-        <div className={classes.mediaOptionsRow}>
+        <div className="flex flex-wrap">
           { !showMapAlways && (
             <div className={`${classes.mediaOptions} ${classes.viewTabs}`}>
               <div
                 className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.VIDEO ? 'selected' : ''}`}
-                style={inView !== MediaType.VIDEO ? { opacity: 0.6 } : {}}
                 onClick={() => this.setState({ inView: MediaType.VIDEO })}
               >
-                <Typography className={classes.mediaOptionText}>Video</Typography>
+                <Videocam className={classes.viewTabIcon} />
               </div>
               <div
                 className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.MAP ? 'selected' : ''}`}
-                style={inView !== MediaType.MAP ? { opacity: 0.6 } : { }}
                 onClick={() => this.setState({ inView: MediaType.MAP })}
               >
-                <Typography className={classes.mediaOptionText}>Map</Typography>
+                <MapIcon className={classes.viewTabIcon} />
               </div>
             </div>
           )}
-          <div className={`${classes.mediaOptions} ${classes.menuOptions} ml-auto`}>
+          <div className={`${classes.mediaOptions} ml-auto`}>
             {clipsSupported && <Tooltip title={deviceIsOnline(device) ? '' : 'Device offline'} placement="top">
               <div
                 className={classes.mediaOption}
@@ -656,7 +614,7 @@ class Media extends Component {
               aria-haspopup="true"
               onClick={ (ev) => this.setState({ moreInfoMenu: ev.target }) }
             >
-              <Typography className={classes.mediaOptionText}><span className={classes.wideOnly}>More info</span><span className={classes.narrowOnly}>More</span></Typography>
+              <Typography className={classes.mediaOptionText}>More info</Typography>
             </div>
           </div>
         </div>
