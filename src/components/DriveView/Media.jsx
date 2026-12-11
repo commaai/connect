@@ -18,7 +18,7 @@ import { askAiPrompt, askAiSegments } from './askAi';
 import SwitchLoading from '../utils/SwitchLoading';
 import { bufferVideo } from '../../timeline/playback';
 import Colors from '../../colors';
-import { ContentCopy, InfoOutline, OpenInNew, ShareIcon, WarningIcon } from '../../icons';
+import { ContentCopy, InfoOutline, MapIcon, OpenInNew, ShareIcon, Videocam, WarningIcon } from '../../icons';
 import { deviceIsOnline, deviceOnCellular, getSegmentNumber } from '../../utils';
 import { currentOffset } from '../../timeline';
 import { stringifyQuery } from '../../utils/query';
@@ -61,72 +61,21 @@ const styles = () => ({
     fontWeight: 500,
     textAlign: 'center',
   },
-  mediaOptionsRow: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    '@media (max-width: 600px)': {
-      flexWrap: 'nowrap',
-      alignItems: 'center',
-    },
-  },
-  viewTabs: {
-    '@media (max-width: 600px)': {
-      border: 'none',
-      borderRadius: 0,
-      borderBottom: '1px solid rgba(255,255,255,.1)',
-    },
-  },
   viewTab: {
-    '@media (max-width: 600px)': {
-      minHeight: 0,
-      minWidth: 0,
-      padding: '6px 8px',
-      marginBottom: -1,
-      borderRight: 'none',
-      borderBottom: '2px solid transparent',
-    },
-    '@media (max-width: 339px)': {
-      padding: '6px',
-    },
+    padding: '0 0.5em',
     '&.selected': {
-      '@media (max-width: 600px)': {
-        borderBottom: '2px solid white',
-      },
+      backgroundColor: 'rgba(255,255,255,.16)',
     },
-    '& $mediaOptionText': {
-      '@media (max-width: 600px)': {
-        fontSize: 13,
-      },
+    // center the icon in the straight part of the pill, past its rounded end (half of the 2em height)
+    '&:first-child': {
+      paddingLeft: 'calc(0.5em + 1em)',
     },
-  },
-  menuOptions: {
-    '& $mediaOption': {
-      '@media (max-width: 600px)': {
-        minHeight: 24,
-        minWidth: 0,
-        padding: '0 7px',
-      },
-      '@media (max-width: 339px)': {
-        padding: '0 5px',
-      },
-    },
-    '& $mediaOptionText': {
-      '@media (max-width: 600px)': {
-        fontSize: 11,
-        whiteSpace: 'nowrap',
-      },
+    '&:last-child': {
+      paddingRight: 'calc(0.5em + 1em)',
     },
   },
-  wideOnly: {
-    '@media (max-width: 299px)': {
-      display: 'none',
-    },
-  },
-  narrowOnly: {
-    display: 'none',
-    '@media (max-width: 299px)': {
-      display: 'inline',
-    },
+  viewTabIcon: {
+    fontSize: '1.125em',
   },
   menuLoading: {
     position: 'absolute',
@@ -607,26 +556,24 @@ class Media extends Component {
     const { inView, clipsSupported } = this.state;
     return (
       <>
-        <div className={classes.mediaOptionsRow}>
+        <div className="flex flex-wrap">
           { !showMapAlways && (
-            <div className={`${classes.mediaOptions} ${classes.viewTabs}`}>
+            <div className={classes.mediaOptions}>
               <div
                 className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.VIDEO ? 'selected' : ''}`}
-                style={inView !== MediaType.VIDEO ? { opacity: 0.6 } : {}}
                 onClick={() => this.setState({ inView: MediaType.VIDEO })}
               >
-                <Typography className={classes.mediaOptionText}>Video</Typography>
+                <Videocam className={classes.viewTabIcon} />
               </div>
               <div
                 className={`${classes.mediaOption} ${classes.viewTab} ${inView === MediaType.MAP ? 'selected' : ''}`}
-                style={inView !== MediaType.MAP ? { opacity: 0.6 } : { }}
                 onClick={() => this.setState({ inView: MediaType.MAP })}
               >
-                <Typography className={classes.mediaOptionText}>Map</Typography>
+                <MapIcon className={classes.viewTabIcon} />
               </div>
             </div>
           )}
-          <div className={`${classes.mediaOptions} ${classes.menuOptions} ml-auto`}>
+          <div className={`${classes.mediaOptions} ml-auto`}>
             {clipsSupported && <Tooltip title={deviceIsOnline(device) ? '' : 'Device offline'} placement="top">
               <div
                 className={classes.mediaOption}
@@ -656,7 +603,7 @@ class Media extends Component {
               aria-haspopup="true"
               onClick={ (ev) => this.setState({ moreInfoMenu: ev.target }) }
             >
-              <Typography className={classes.mediaOptionText}><span className={classes.wideOnly}>More info</span><span className={classes.narrowOnly}>More</span></Typography>
+              <Typography className={classes.mediaOptionText}>More info</Typography>
             </div>
           </div>
         </div>
