@@ -35,12 +35,12 @@ const styles = () => ({
     display: 'flex',
     width: 'max-content',
     alignItems: 'center',
-    border: '1px solid rgba(255,255,255,.1)',
+    backgroundColor: 'rgba(255,255,255,.06)',
     borderRadius: 50,
   },
   mediaOption: {
     alignItems: 'center',
-    borderRight: '1px solid rgba(255,255,255,.1)',
+    position: 'relative',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
@@ -56,8 +56,14 @@ const styles = () => ({
     '&.disabled': {
       cursor: 'default',
     },
-    '&:last-child': {
-      borderRight: 'none',
+    '& + &::before': {
+      content: '""',
+      position: 'absolute',
+      left: 0,
+      top: '25%',
+      height: '50%',
+      width: 1,
+      backgroundColor: 'rgba(255,255,255,.12)',
     },
   },
   mediaOptionText: {
@@ -66,19 +72,17 @@ const styles = () => ({
     textAlign: 'center',
   },
   viewTabs: {
-    overflow: 'hidden',
+    padding: 3,
+    gap: 2,
   },
   viewTab: {
-    padding: '0 0.5em',
+    borderRadius: 50,
+    minHeight: 'calc(2em - 6px)',
+    '& + &::before': {
+      display: 'none',
+    },
     '&.selected': {
       backgroundColor: 'rgba(255,255,255,.16)',
-    },
-    // center the icon in the straight part of the pill, past its rounded end (half of the 2em height)
-    '&:first-child': {
-      paddingLeft: 'calc(0.5em + 1em)',
-    },
-    '&:last-child': {
-      paddingRight: 'calc(0.5em + 1em)',
     },
   },
   viewTabIcon: {
