@@ -35,7 +35,7 @@ const styles = () => ({
     display: 'flex',
     width: 'max-content',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,.06)',
+    border: '1px solid rgba(255,255,255,.1)',
     borderRadius: 50,
   },
   mediaOption: {
