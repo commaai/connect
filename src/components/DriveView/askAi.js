@@ -1,5 +1,6 @@
 const MAX_SEGMENTS = 5;
 const ALERT_STATUSES = ['normal', 'userPrompt', 'critical'];
+const UPSTREAM = 'github.com/commaai/openpilot';
 
 function formatTime(ms) {
   const seconds = Math.floor(ms / 1000);
@@ -40,11 +41,13 @@ export function askAiPrompt(route, files, segments, offset) {
     .filter(([, url]) => url)
     .map(([seg, url]) => `segment ${seg} (${formatTime(seg * 60000)}-${formatTime((seg + 1) * 60000)}): ${url}`);
 
+  const remote = route.git_remote || UPSTREAM;
+
   return [
-    'I drive with openpilot (github.com/commaai/openpilot) and want help understanding what happened in this drive.',
+    `I drive with ${remote === UPSTREAM ? 'openpilot' : 'a fork of openpilot'} (${remote}) and want help understanding what happened in this drive.`,
     '',
     `Car: ${route.platform || 'unknown'}`,
-    `openpilot: ${route.version || 'unknown'}, branch ${route.git_branch || 'unknown'}, commit ${route.git_commit || 'unknown'} (${route.git_remote || 'github.com/commaai/openpilot'})`,
+    `openpilot: ${route.version || 'unknown'}, branch ${route.git_branch || 'unknown'}, commit ${route.git_commit || 'unknown'} (${remote})`,
     `Route: ${route.fullname}, ${formatTime(route.duration)} long. I'm looking at ${formatTime(offset)} into the drive.`,
     '',
     `Timeline from ${formatTime(windowStart)} to ${formatTime(windowEnd)}:`,
