@@ -29,6 +29,10 @@ const styles = () => ({
     '&:hover': {
       background: '#eee',
     },
+    '&:focus-visible': {
+      outline: '2px solid #fff',
+      outlineOffset: 2,
+    },
   },
   lastUsed: {
     position: 'absolute',
@@ -103,7 +107,7 @@ const AnonymousLanding = ({ classes, pathname }) => {
           </Typography>
           {lastLoginProvider === AUTH_PROVIDERS.GOOGLE && <span className={classes.lastUsed}>Last used</span>}
         </a>
-        <a onClick={() => AppleID.auth.signIn()} className={classes.logInButton}>
+        <a href="#" role="button" onClick={(e) => { e.preventDefault(); AppleID.auth.signIn(); }} className={classes.logInButton}>
           <img className="h-10" src={AuthAppleIcon} alt="" />
           <Typography className="w-[190px] whitespace-nowrap text-center text-[18px] font-semibold text-black">
             Sign in with Apple
