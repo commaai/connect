@@ -65,7 +65,7 @@ const ControlsBar = ({
             {CAMERAS.map((cam) => (
               <button
                 key={cam.key}
-                className={`${activeCamera === cam.key ? btnActive : btnInactive} transition duration-200 ${controlsDisabled ? 'opacity-50' : 'opacity-90'}`}
+                className={`${activeCamera === cam.key ? btnActive : btnInactive} transition duration-200 ${controlsDisabled ? 'opacity-50 pointer-events-none' : 'opacity-90'}`}
                 disabled={controlsDisabled}
                 onClick={() => onSwitchCamera(cam.key)}
                 onTouchEnd={(e) => handleSwitchCameraTouch(e, cam.key)}
