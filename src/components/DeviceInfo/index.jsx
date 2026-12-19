@@ -423,37 +423,41 @@ class DeviceInfo extends Component {
         {livestreamEnabled && (
           <Tooltip
             classes={{ tooltip: classes.popover }}
-            title={ bodyTeleopEnabled ? 'Teleop' : 'Livestream' }
+            title={ offline ? 'Device offline' : (bodyTeleopEnabled ? 'Teleop' : 'Livestream') }
             placement="bottom"
           >
-            <button
-              aria-label={ bodyTeleopEnabled ? 'Teleop' : 'Livestream' }
-              className={`${classes.button} ${classes.carBattery}`}
-              onClick={ this.openBodyTeleop }
-              disabled={ offline }
-            >
-              { bodyTeleopEnabled
-                ? <GamepadIcon />
-                : <LivestreamIcon />}
-            </button>
+            <span className="inline-flex">
+              <button
+                aria-label={ bodyTeleopEnabled ? 'Teleop' : 'Livestream' }
+                className={`${classes.button} ${classes.carBattery}`}
+                onClick={ this.openBodyTeleop }
+                disabled={ offline }
+              >
+                { bodyTeleopEnabled
+                  ? <GamepadIcon />
+                  : <LivestreamIcon />}
+              </button>
+            </span>
           </Tooltip>
         )}
         {!livestreamEnabled && (
           <Tooltip
             classes={{ tooltip: classes.popover }}
-            title="Take snapshot"
+            title={ offline ? 'Device offline' : 'Take snapshot' }
             placement="bottom"
           >
-            <button
-              ref={ this.snapshotButtonRef }
-              className={`${classes.button} ${classes.carBattery}`}
-              onClick={ this.takeSnapshot }
-              disabled={ Boolean(snapshot.fetching) || offline }
-            >
-              { snapshot.fetching
-                ? <CircularProgress size={ 19 } />
-                : <CameraIcon />}
-            </button>
+            <span className="inline-flex">
+              <button
+                ref={ this.snapshotButtonRef }
+                className={`${classes.button} ${classes.carBattery}`}
+                onClick={ this.takeSnapshot }
+                disabled={ Boolean(snapshot.fetching) || offline }
+              >
+                { snapshot.fetching
+                  ? <CircularProgress size={ 19 } />
+                  : <CameraIcon />}
+              </button>
+            </span>
           </Tooltip>
         )}
         <div
