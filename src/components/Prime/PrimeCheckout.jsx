@@ -50,23 +50,8 @@ const styles = () => ({
     alignItems: 'center',
     '& :first-child': { marginRight: 8 },
   },
-  primeBlock: {
-    marginTop: 10,
-  },
-  moreInfoContainer: {
-    '& p': { display: 'inline' },
-    '& button': { display: 'inline', marginLeft: '15px' },
-  },
   deviceId: {
     color: '#525E66',
-  },
-  leftMargin: {
-    marginLeft: 10,
-  },
-  deviceBlock: {
-    marginLeft: 10,
-    '& aside': { display: 'inline', marginRight: 5 },
-    '& span': { display: 'inline' },
   },
   overviewBlockError: {
     borderRadius: 12,
@@ -78,7 +63,6 @@ const styles = () => ({
     '& p': { display: 'inline-block', marginLeft: 10 },
   },
   overviewBlockDisabled: {
-    marginTop: 12,
     borderRadius: 12,
     padding: '8px 12px',
     display: 'flex',
@@ -125,16 +109,11 @@ const styles = () => ({
       fontSize: 14,
       margin: '0 0 0 14px',
     },
-    '& span': {
-      color: Colors.white70,
-      fontSize: 12,
-    },
   },
   learnMore: {
     '& a': { color: 'white' },
   },
   commacareBanner: {
-    marginTop: 16,
     padding: '10px 14px 10px 12px',
     borderRadius: 12,
     border: `1px solid ${Colors.green300}`,
@@ -151,7 +130,6 @@ const styles = () => ({
     marginRight: 12,
   },
   commacareIneligible: {
-    marginTop: 16,
     padding: '10px 14px',
     borderRadius: 12,
     backgroundColor: Colors.white08,
@@ -166,7 +144,6 @@ const styles = () => ({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-around',
-    height: 140,
   },
   planBoxContainer: {
     position: 'relative',

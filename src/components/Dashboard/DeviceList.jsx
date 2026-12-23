@@ -16,7 +16,7 @@ import VisibilityHandler from '../VisibilityHandler';
 import AddDevice from './AddDevice';
 import DeviceSettingsModal from './DeviceSettingsModal';
 
-const styles = (theme) => ({
+const styles = () => ({
   deviceList: {
     overflow: 'auto',
   },
@@ -63,21 +63,6 @@ const styles = (theme) => ({
   },
   deviceId: {
     color: '#74838e',
-  },
-  editDeviceIcon: {
-    color: 'white',
-    '&:hover': {
-      color: theme.palette.grey[100],
-    },
-  },
-  nameField: {
-    marginRight: theme.spacing.unit,
-  },
-  saveButton: {
-    marginRight: theme.spacing.unit,
-  },
-  textField: {
-    marginBottom: theme.spacing.unit,
   },
   addDeviceContainer: {
     '&:hover': { backgroundColor: 'rgba(0, 0, 0, 0.25)' },
@@ -150,7 +135,7 @@ class DeviceList extends Component {
             aria-label="device settings"
             onClick={ (ev) => this.handleOpenedSettingsModal(device.dongle_id, ev) }
           >
-            <SettingsIcon className={classes.settingsButtonIcon} />
+            <SettingsIcon />
           </IconButton>
           )}
       </a>

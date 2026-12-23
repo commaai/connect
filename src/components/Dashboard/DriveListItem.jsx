@@ -25,22 +25,12 @@ const styles = () => ({
     padding: 0,
     transition: 'background .2s',
     textDecoration: 'none',
-    '&:hover': {},
-  },
-  driveHeader: {
-    alignItems: 'center',
-  },
-  driveHeaderIntro: {
-    display: 'flex',
   },
   driveGridItem: {
     flexGrow: 1,
   },
   driveGridItemRightAlign: {
     textAlign: 'right',
-  },
-  driveHeaderIntroSmall: {
-    justifyContent: 'center',
   },
   driveArrow: {
     color: Colors.grey500,
@@ -122,7 +112,7 @@ const DriveListItem = (props) => {
       href={`/${drive.dongle_id}/${drive.log_id}`}
       onClick={onClick}
     >
-      <div className={classes.driveHeader} style={!small ? { padding: '18px 32px' } : { padding: 18 }}>
+      <div style={!small ? { padding: '18px 32px' } : { padding: 18 }}>
         {drive.demo_title ? (
           <div className="mb-3 w-fit rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white/80">
             {drive.demo_title}

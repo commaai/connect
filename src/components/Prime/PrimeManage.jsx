@@ -66,9 +66,6 @@ const styles = (theme) => ({
     borderBottom: `1px solid ${Colors.white10}`,
     color: '#fff',
   },
-  primeBlock: {
-    marginTop: 10,
-  },
   overviewBlock: {
     marginTop: 20,
   },
@@ -464,7 +461,7 @@ export class PrimeManage extends Component {
               <Typography variant="subheading">Device</Typography>
               <div className={classes.manageItem}>
                 <Typography variant="body2">{alias}</Typography>
-                <Typography variant="caption" className={classes.deviceId}>
+                <Typography variant="caption">
                   {`(${device.dongle_id})`}
                 </Typography>
               </div>

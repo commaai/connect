@@ -17,24 +17,13 @@ import CommacareBadge from '../CommacareBadge';
 import ClipMenu from '../DriveView/ClipMenu';
 import { LivestreamIcon, CarBatteryIcon, CameraIcon, ContentCut, GamepadIcon } from '../../icons';
 
-const styles = (theme) => ({
+const styles = () => ({
   container: {
     borderBottom: `1px solid ${Colors.white10}`,
     display: 'flex',
     flexDirection: 'column',
     minHeight: 64,
     justifyContent: 'center',
-  },
-  row: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  columnGap: {
-    columnGap: theme.spacing.unit * 4,
-  },
-  bold: {
-    fontWeight: 600,
   },
   button: {
     backgroundColor: Colors.white,
@@ -48,13 +37,6 @@ const styles = (theme) => ({
       color: Colors.lightGrey600,
       cursor: 'default',
     },
-  },
-  buttonRow: {
-    justifyContent: 'center',
-  },
-  spaceAround: {
-    display: 'flex',
-    justifyContent: 'space-around',
   },
   carBattery: {
     padding: '5px 16px',
@@ -128,10 +110,6 @@ const styles = (theme) => ({
     width: '100%',
     maxWidth: '450px',
     margin: '0',
-  },
-  buttonIcon: {
-    fontSize: 20,
-    marginLeft: theme.spacing.unit,
   },
   popover: {
     borderRadius: 22,

@@ -15,13 +15,6 @@ import DriveListItem from './DriveListItem';
 import ScrollIntoView from '../ScrollIntoView'
 
 const styles = () => ({
-  header: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '8px 16px',
-  },
   drives: {
     padding: '0px 16px',
     flex: '1',

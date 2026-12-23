@@ -71,10 +71,6 @@ const styles = () => ({
       background: '#ddd',
       color: Colors.grey900,
     },
-    '&:disabled': {
-      background: '#ddd',
-      color: Colors.grey900,
-    },
   },
   searchSelectBoxDetails: {
     color: Colors.white40,

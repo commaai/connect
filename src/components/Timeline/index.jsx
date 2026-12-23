@@ -45,7 +45,6 @@ const styles = () => ({
     display: 'inline-block',
     height: 12,
     width: '100%',
-    '&.active': {},
     '&.engage': {
       background: theme.palette.states.engagedGreen,
     },
@@ -363,8 +362,6 @@ class Timeline extends Component {
     const { classes, hasRuler, className, route, thumbnailsVisible } = this.props;
     const { thumbnail, hoverX, dragging } = this.state;
 
-    const hasRulerCls = hasRuler ? 'hasRuler' : '';
-
     let rulerBounds;
     if (this.rulerRef.current) {
       rulerBounds = this.rulerRef.current.getBoundingClientRect();
@@ -396,15 +393,14 @@ class Timeline extends Component {
 
     return (
       <div className={className}>
-        <div role="presentation" className={ `${classes.base} ${hasRulerCls}` } style={ baseWidthStyle }>
-          <div className={ `${classes.segments} ${hasRulerCls}` }>
+        <div role="presentation" className={classes.base} style={ baseWidthStyle }>
+          <div className={classes.segments}>
             { route && this.renderRoute() }
-            <div className={ `${classes.statusGradient} ${hasRulerCls}` } />
+            <div className={classes.statusGradient} />
           </div>
-          <div ref={this.thumbnailsRef} className={`${classes.thumbnails} ${hasRulerCls}`}>
+          <div ref={this.thumbnailsRef} className={classes.thumbnails}>
             {thumbnailsVisible && (
               <Thumbnails
-                className={classes.thumbnail}
                 currentRoute={route}
                 percentToOffset={this.percentToOffset}
                 thumbnail={thumbnail}
