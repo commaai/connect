@@ -50,23 +50,8 @@ const styles = () => ({
     alignItems: 'center',
     '& :first-child': { marginRight: 8 },
   },
-  primeBlock: {
-    marginTop: 10,
-  },
-  moreInfoContainer: {
-    '& p': { display: 'inline' },
-    '& button': { display: 'inline', marginLeft: '15px' },
-  },
   deviceId: {
     color: '#525E66',
-  },
-  leftMargin: {
-    marginLeft: 10,
-  },
-  deviceBlock: {
-    marginLeft: 10,
-    '& aside': { display: 'inline', marginRight: 5 },
-    '& span': { display: 'inline' },
   },
   overviewBlockError: {
     borderRadius: 12,

@@ -64,21 +64,6 @@ const styles = (theme) => ({
   deviceId: {
     color: '#74838e',
   },
-  editDeviceIcon: {
-    color: 'white',
-    '&:hover': {
-      color: theme.palette.grey[100],
-    },
-  },
-  nameField: {
-    marginRight: theme.spacing.unit,
-  },
-  saveButton: {
-    marginRight: theme.spacing.unit,
-  },
-  textField: {
-    marginBottom: theme.spacing.unit,
-  },
   addDeviceContainer: {
     '&:hover': { backgroundColor: 'rgba(0, 0, 0, 0.25)' },
   },

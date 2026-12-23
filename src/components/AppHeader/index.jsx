@@ -45,12 +45,6 @@ const styles = () => ({
     alignItems: 'center',
     flexWrap: 'nowrap',
   },
-  logo: {
-    alignItems: 'center',
-    display: 'flex',
-    maxWidth: 200,
-    textDecoration: 'none',
-  },
   logoImgLink: {
     lineHeight: 0,
   },

@@ -66,9 +66,6 @@ const styles = (theme) => ({
     borderBottom: `1px solid ${Colors.white10}`,
     color: '#fff',
   },
-  primeBlock: {
-    marginTop: 10,
-  },
   overviewBlock: {
     marginTop: 20,
   },

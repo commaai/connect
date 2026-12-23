@@ -30,17 +30,11 @@ const styles = () => ({
   driveHeader: {
     alignItems: 'center',
   },
-  driveHeaderIntro: {
-    display: 'flex',
-  },
   driveGridItem: {
     flexGrow: 1,
   },
   driveGridItemRightAlign: {
     textAlign: 'right',
-  },
-  driveHeaderIntroSmall: {
-    justifyContent: 'center',
   },
   driveArrow: {
     color: Colors.grey500,
