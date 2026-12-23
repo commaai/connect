@@ -432,7 +432,7 @@ class AddDevice extends Component {
                     </>
                     ) }
                   </div>
-                  <video className={ classes.video } ref={ this.onVideoRef } />
+                  <video ref={ this.onVideoRef } />
                 </div>
               )}
           </Paper>

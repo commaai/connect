@@ -17,7 +17,7 @@ import CommacareBadge from '../CommacareBadge';
 import ClipMenu from '../DriveView/ClipMenu';
 import { LivestreamIcon, CarBatteryIcon, CameraIcon, ContentCut, GamepadIcon } from '../../icons';
 
-const styles = (theme) => ({
+const styles = () => ({
   container: {
     borderBottom: `1px solid ${Colors.white10}`,
     display: 'flex',

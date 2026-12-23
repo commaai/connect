@@ -16,7 +16,7 @@ import VisibilityHandler from '../VisibilityHandler';
 import AddDevice from './AddDevice';
 import DeviceSettingsModal from './DeviceSettingsModal';
 
-const styles = (theme) => ({
+const styles = () => ({
   deviceList: {
     overflow: 'auto',
   },
@@ -135,7 +135,7 @@ class DeviceList extends Component {
             aria-label="device settings"
             onClick={ (ev) => this.handleOpenedSettingsModal(device.dongle_id, ev) }
           >
-            <SettingsIcon className={classes.settingsButtonIcon} />
+            <SettingsIcon />
           </IconButton>
           )}
       </a>
