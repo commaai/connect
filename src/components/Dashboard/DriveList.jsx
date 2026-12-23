@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import { connect } from 'react-redux';
 import * as Sentry from '@sentry/react';
 import { withStyles, Typography } from '@material-ui/core';
@@ -33,8 +33,16 @@ const styles = () => ({
   },
 });
 
+let savedScrollY = 0;
+
 const DriveList = (props) => {
   const { dispatch, classes, device, dongleId, routes, lastRoutes } = props;
+
+  // the list unmounts while a drive is open, so put the scroll back where it was
+  useLayoutEffect(() => {
+    window.scrollTo(0, savedScrollY);
+    return () => { savedScrollY = window.scrollY; };
+  }, []);
 
   const [deviceStats, setDeviceStats] = useState({});
   const [isTimeSelectOpen, setIsTimeSelectOpen] = useState(false);
