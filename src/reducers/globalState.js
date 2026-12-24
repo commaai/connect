@@ -387,7 +387,6 @@ export default function reducer(_state, action) {
       state.filesUploading = action.uploading;
       state.filesUploadingMeta = {
         dongleId: action.dongleId,
-        fetchedAt: Date.now(),
       };
       if (Object.keys(action.files).length) {
         state.files = {

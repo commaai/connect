@@ -31,7 +31,6 @@ export function createInitialState(pathname = window.location.pathname) {
     filesUploading: {},
     filesUploadingMeta: {
       dongleId: null,
-      fetchedAt: null,
     },
 
     filter: getDefaultFilter(),

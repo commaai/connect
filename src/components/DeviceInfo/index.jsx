@@ -152,7 +152,6 @@ class DeviceInfo extends Component {
       carHealth: {},
       snapshot: {},
       windowWidth: window.innerWidth,
-      bodyTeleopOpen: false,
       clipMenu: null,
       clipsSupported: false,
     };
@@ -162,7 +161,6 @@ class DeviceInfo extends Component {
     this.onVisible = this.onVisible.bind(this);
     this.fetchDeviceCarHealth = this.fetchDeviceCarHealth.bind(this);
     this.takeSnapshot = this.takeSnapshot.bind(this);
-    this.snapshotType = this.snapshotType.bind(this);
     this.renderButtons = this.renderButtons.bind(this);
     this.renderSnapshotImage = this.renderSnapshotImage.bind(this);
     this.prewarmBodyTeleop = this.prewarmBodyTeleop.bind(this);
@@ -303,11 +301,6 @@ class DeviceInfo extends Component {
       }
       this.setState({ snapshot: { error } });
     }
-  }
-
-  snapshotType(showFront) {
-    const { snapshot } = this.state;
-    this.setState({ snapshot: { ...snapshot, showFront } });
   }
 
   render() {

@@ -144,8 +144,6 @@ class Timeline extends Component {
 
     this.rulerRemaining = React.createRef();
     this.rulerRef = React.createRef();
-    this.dragBar = React.createRef();
-    this.hoverBead = React.createRef();
     this.thumbnailsRef = React.createRef();
 
     const { zoomOverride, zoom } = this.props;
@@ -408,7 +406,6 @@ class Timeline extends Component {
                 currentRoute={route}
                 percentToOffset={this.percentToOffset}
                 thumbnail={thumbnail}
-                hasRuler={hasRuler}
               />
             )}
           </div>
@@ -426,10 +423,10 @@ class Timeline extends Component {
                 onPointerLeave={this.handlePointerLeave}
               >
                 <div ref={this.rulerRemaining} className={classes.rulerRemaining} />
-                { draggerStyle && <div ref={this.dragBar} className={classes.dragHighlight} style={draggerStyle} /> }
+                { draggerStyle && <div className={classes.dragHighlight} style={draggerStyle} /> }
               </div>
               { hoverString && (
-                <div ref={this.hoverBead} className={classes.hoverBead} style={hoverStyle}>
+                <div className={classes.hoverBead} style={hoverStyle}>
                   { hoverString }
                 </div>
               ) }
