@@ -866,7 +866,6 @@ class Media extends Component {
           open={ uploadModal }
           onClose={ () => this.setState({ uploadModal: false }) }
           update={ Boolean(moreInfoMenu || uploadModal || downloadMenu) }
-          store={ this.props.store }
           device={ device }
         />
         <Popper

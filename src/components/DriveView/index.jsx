@@ -43,7 +43,6 @@ class DriveView extends Component {
     }
 
     const currentRouteBoundsSelected = zoom.start === 0 && zoom.end === currentRoute.duration;
-    const backButtonDisabled = !zoom?.previousZoom && currentRouteBoundsSelected;
 
     // FIXME: end time not always same day as start time
     const start = currentRoute.start_time_utc_millis + zoom.start;
@@ -61,7 +60,7 @@ class DriveView extends Component {
                 className="text-[1.5em] w-[2em] h-[2em]"
                 onClick={ () => this.onBack(zoom, currentRoute) }
                 aria-label="Go Back"
-                disabled={ backButtonDisabled }
+                disabled={ currentRouteBoundsSelected }
               >
                 <ArrowBackBold fontSize="inherit" />
               </IconButton>
