@@ -443,7 +443,6 @@ class Timeline extends Component {
 
 const stateToProps = (state) => ({
   zoom: state.zoom,
-  loop: state.loop,
 });
 
 export default connect(stateToProps)(withStyles(styles)(Timeline));

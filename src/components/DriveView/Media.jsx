@@ -999,7 +999,6 @@ const stateToProps = (state) => ({
   currentRoute: state.currentRoute,
   zoom: state.zoom,
   loop: state.loop,
-  filter: state.filter,
   files: state.files,
   profile: state.profile,
   isBufferingVideo: state.isBufferingVideo,

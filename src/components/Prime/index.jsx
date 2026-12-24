@@ -28,7 +28,6 @@ const Prime = (props) => {
 };
 
 const stateToProps = (state) => ({
-  subscription: state.subscription,
   device: state.device,
   profile: state.profile,
 });
