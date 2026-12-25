@@ -6,7 +6,6 @@ class VisibilityHandler extends Component {
     super(props);
 
     this.prevVisibleCall = 0;
-    this.intervalHandle = null;
     this.handleVisibilityChange = this.handleVisibilityChange.bind(this);
     this.handleFocus = this.handleFocus.bind(this);
     this.handleBlur = this.handleBlur.bind(this);
@@ -19,12 +18,9 @@ class VisibilityHandler extends Component {
     document.addEventListener('blur', this.handleBlur);
     this.prevVisibleCall = Date.now() / 1000;
 
-    const { onInit, onInterval, onVisible } = this.props;
+    const { onInit, onVisible } = this.props;
     if (onInit) {
       onVisible();
-    }
-    if (onInterval) {
-      this.intervalHandle = setInterval(this.handleVisibilityChange, onInterval * 1000);
     }
   }
 
@@ -40,10 +36,6 @@ class VisibilityHandler extends Component {
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     document.removeEventListener('focus', this.handleFocus);
     document.removeEventListener('blur', this.handleBlur);
-    if (this.intervalHandle) {
-      clearInterval(this.intervalHandle);
-      this.intervalHandle = null;
-    }
   }
 
   handleFocus() {
@@ -63,17 +55,13 @@ class VisibilityHandler extends Component {
   }
 
   onVisibilityEvent(visible) {
-    const { minInterval, onVisible, resetOnHidden } = this.props;
+    const { minInterval, onVisible } = this.props;
 
     const newDate = Date.now() / 1000;
     const dt = newDate - this.prevVisibleCall;
     if (visible && (!minInterval || dt > minInterval)) {
       this.prevVisibleCall = newDate;
       onVisible();
-    }
-
-    if (!visible && resetOnHidden) {
-      this.prevVisibleCall = newDate;
     }
   }
 

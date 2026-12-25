@@ -55,7 +55,6 @@ export default function Thumbnails(props) {
       if (!currSegment) {
         currSegment = {
           segmentNum,
-          startOffset: seconds,
           startImage: imageIndex,
           endImage: imageIndex,
           length: 0,
@@ -64,7 +63,6 @@ export default function Thumbnails(props) {
       }
 
       currSegment.length += 1;
-      currSegment.endOffset = seconds;
     }
   }
 

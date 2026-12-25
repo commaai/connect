@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import * as Sentry from '@sentry/react';
-import ReactMapGL, { GeolocateControl, HTMLOverlay, Marker, Source, WebMercatorViewport, Layer } from 'react-map-gl';
+import ReactMapGL, { GeolocateControl, HTMLOverlay, Marker, WebMercatorViewport } from 'react-map-gl';
 import { withStyles, Typography, Button } from '@material-ui/core';
 import dayjs from 'dayjs';
 
@@ -117,9 +117,6 @@ const initialState = {
   carLastLocationTime: null,
   geoLocateCoords: null,
   searchSelect: null,
-  searchLooking: false,
-  noFly: false,
-  windowWidth: window.innerWidth,
 };
 
 class Navigation extends Component {
@@ -148,12 +145,9 @@ class Navigation extends Component {
     this.focus = this.focus.bind(this);
     this.updateDevice = this.updateDevice.bind(this);
     this.toggleCarPinTooltip = this.toggleCarPinTooltip.bind(this);
-    this.itemLoc = this.itemLoc.bind(this);
-    this.itemLngLat = this.itemLngLat.bind(this);
     this.viewportChange = this.viewportChange.bind(this);
     this.getDeviceLastLocation = this.getDeviceLastLocation.bind(this);
     this.getCarLocation = this.getCarLocation.bind(this);
-    this.carLocationCircle = this.carLocationCircle.bind(this);
     this.clearSearchSelect = this.clearSearchSelect.bind(this);
     this.onContainerRef = this.onContainerRef.bind(this);
   }
@@ -169,11 +163,11 @@ class Navigation extends Component {
 
   componentDidUpdate(prevProps, prevState) {
     const { dongleId, device } = this.props;
-    const { geoLocateCoords, search, carLastLocation, searchSelect } = this.state;
+    const { geoLocateCoords, carLastLocation, searchSelect } = this.state;
 
     if ((carLastLocation && !prevState.carLastLocation)
-      || (geoLocateCoords && !prevState.geoLocateCoords) || (searchSelect && prevState.searchSelect !== searchSelect)
-      || (search && prevState.search !== search)) {
+      || (geoLocateCoords && !prevState.geoLocateCoords)
+      || (searchSelect && prevState.searchSelect !== searchSelect)) {
       this.flyToMarkers();
     }
 
@@ -191,12 +185,6 @@ class Navigation extends Component {
     if (!prevState.hasFocus && this.state.hasFocus) {
       this.props.dispatch(analyticsEvent('nav_focus', {
         has_car_location: Boolean(carLastLocation),
-      }));
-    }
-
-    if (search && prevState.search !== search) {
-      this.props.dispatch(analyticsEvent('nav_search', {
-        panned: this.state.noFly || this.state.searchLooking,
       }));
     }
   }
@@ -245,7 +233,6 @@ class Navigation extends Component {
     if (carLastLocation) {
       return {
         location: carLastLocation,
-        accuracy: 0,
         time: carLastLocationTime,
       };
     }
@@ -275,15 +262,11 @@ class Navigation extends Component {
 
     this.props.dispatch(analyticsEvent('nav_search_select', {
       source: 'car',
-      panned: this.state.noFly,
+      panned: false,
       distance: item.distance,
     }));
 
-    this.setState({
-      noFly: false,
-      searchSelect: item,
-      searchLooking: false,
-    });
+    this.setState({ searchSelect: item });
 
     reverseLookup(carLocation.location, true).then((location) => {
       if (!location) {
@@ -303,20 +286,12 @@ class Navigation extends Component {
   }
 
   clearSearchSelect() {
-    this.setState({
-      noFly: false,
-      searchSelect: null,
-      searchLooking: false,
-    });
+    this.setState({ searchSelect: null });
   }
 
   flyToMarkers() {
-    const { noFly, geoLocateCoords, search, searchSelect, windowWidth, viewport } = this.state;
+    const { geoLocateCoords, searchSelect, viewport } = this.state;
     const carLocation = this.getCarLocation();
-
-    if (noFly) {
-      return;
-    }
 
     const bounds = [];
     if (geoLocateCoords) {
@@ -326,9 +301,8 @@ class Navigation extends Component {
       bounds.push([carLocation.location, carLocation.location]);
     }
     if (searchSelect) {
-      bounds.push(this.itemLngLat(searchSelect, true));
-    } else if (search) {
-      search.forEach((item) => bounds.push(this.itemLngLat(item, true)));
+      const coordinates = [searchSelect.position.lng, searchSelect.position.lat];
+      bounds.push([coordinates, coordinates]);
     }
 
     if (bounds.length) {
@@ -352,15 +326,12 @@ class Navigation extends Component {
       const bottomBoxHeight = (this.searchSelectBoxRef.current && viewport.height > 200)
         ? this.searchSelectBoxRef.current.getBoundingClientRect().height + 10 : 0;
 
-      const padding = {
-        left: (windowWidth < 600 || !search) ? 20 : 390,
-        right: 20,
-        top: 20,
-        bottom: bottomBoxHeight + 20,
-      };
       if (viewport.width) {
         try {
-          const newVp = new WebMercatorViewport(viewport).fitBounds(bbox, { padding, maxZoom: 10 });
+          const newVp = new WebMercatorViewport(viewport).fitBounds(bbox, {
+            padding: { left: 20, right: 20, top: 20, bottom: bottomBoxHeight + 20 },
+            maxZoom: 10,
+          });
           this.setState({ viewport: newVp });
         } catch (err) {
           console.error(err);
@@ -377,19 +348,6 @@ class Navigation extends Component {
     }
   }
 
-  itemLoc(item) {
-    if (item.access && item.access.length) {
-      return item.access[0];
-    }
-    return item.position;
-  }
-
-  itemLngLat(item, bounds = false) {
-    const pos = this.itemLoc(item);
-    const res = [pos.lng, pos.lat];
-    return bounds ? [res, res] : res;
-  }
-
   toggleCarPinTooltip(visible) {
     const tooltip = this.carPinTooltipRef.current;
     if (tooltip) {
@@ -398,47 +356,11 @@ class Navigation extends Component {
   }
 
   viewportChange(viewport, interactionState) {
-    const { search, searchSelect, searchLooking } = this.state;
     this.setState({ viewport });
 
     if (interactionState.isPanning || interactionState.isZooming || interactionState.isRotating) {
       this.focus();
-
-      if (search && !searchSelect && !searchLooking) {
-        this.setState({ searchLooking: true, noFly: true });
-      }
     }
-  }
-
-  carLocationCircle(carLocation) {
-    const points = 128;
-    const km = carLocation.accuracy / 1000;
-
-    const distanceX = km / (111.320 * Math.cos(carLocation.location[1] * (Math.PI / 180)));
-    const distanceY = km / 110.574;
-
-    const res = [];
-    let theta; let x; let
-      y;
-    for (let i = 0; i < points; i++) {
-      theta = (i / points) * (2 * Math.PI);
-      x = distanceX * Math.cos(theta);
-      y = distanceY * Math.sin(theta);
-
-      res.push([carLocation.location[0] + x, carLocation.location[1] + y]);
-    }
-    res.push(res[0]);
-
-    return {
-      type: 'FeatureCollection',
-      features: [{
-        type: 'Feature',
-        geometry: {
-          type: 'Polygon',
-          coordinates: [res],
-        },
-      }],
-    };
   }
 
   onContainerRef(el) {
@@ -538,18 +460,6 @@ class Navigation extends Component {
                   {timeFromNow(carLocation.time)}
                 </div>
               </Marker>
-            )}
-          {carLocation && Boolean(carLocation.accuracy)
-            && (
-              <Source type="geojson" data={this.carLocationCircle(carLocation)}>
-                <Layer
-                  id="polygon"
-                  type="fill"
-                  source="polygon"
-                  layout={{}}
-                  paint={{ 'fill-color': '#31a1ee', 'fill-opacity': 0.3 }}
-                />
-              </Source>
             )}
           {searchSelect
             && (

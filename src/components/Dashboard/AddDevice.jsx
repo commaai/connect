@@ -443,7 +443,6 @@ class AddDevice extends Component {
 }
 
 const stateToProps = (state) => ({
-  profile: state.profile,
   devices: state.devices,
 });
 

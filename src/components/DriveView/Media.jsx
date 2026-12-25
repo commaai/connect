@@ -866,7 +866,6 @@ class Media extends Component {
           open={ uploadModal }
           onClose={ () => this.setState({ uploadModal: false }) }
           update={ Boolean(moreInfoMenu || uploadModal || downloadMenu) }
-          store={ this.props.store }
           device={ device }
         />
         <Popper
@@ -999,7 +998,6 @@ const stateToProps = (state) => ({
   currentRoute: state.currentRoute,
   zoom: state.zoom,
   loop: state.loop,
-  filter: state.filter,
   files: state.files,
   profile: state.profile,
   isBufferingVideo: state.isBufferingVideo,

@@ -58,7 +58,6 @@ const AppDrawer = ({
 
 const stateToProps = (state) => ({
   selectedDongleId: state.dongleId,
-  device: state.device,
 });
 
 export default connect(stateToProps)(AppDrawer);

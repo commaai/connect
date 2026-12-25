@@ -92,8 +92,8 @@ const styles = () => ({
 });
 
 const AppHeader = ({
-  profile, classes, dispatch, drawerIsOpen, viewingRoute, showDrawerButton,
-  forwardRef, handleDrawerStateChanged, primeNav, dongleId, pathname,
+  profile, classes, dispatch, drawerIsOpen, showDrawerButton,
+  handleDrawerStateChanged, dongleId, pathname,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showNewReferralsDot, setShowNewReferralsDot] = useState(() => (
@@ -167,7 +167,7 @@ const AppHeader = ({
   return (
     <>
       <AppBar position="sticky" elevation={1}>
-        <div ref={forwardRef} className={classes.header}>
+        <div className={classes.header}>
           <div className={classes.titleContainer}>
             {showDrawerButton ? (
               <IconButton
@@ -244,9 +244,7 @@ const AppHeader = ({
 
 const stateToProps = (state) => ({
   dongleId: state.dongleId,
-  filter: state.filter,
   profile: state.profile,
-  primeNav: state.primeNav,
   pathname: state.router.location.pathname,
 });
 

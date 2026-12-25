@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import localforage from 'localforage';
-import { push, replace } from 'connected-react-router';
+import { replace } from 'connected-react-router';
 
 import { withStyles, Button, CircularProgress, Modal, Paper, Typography } from '@material-ui/core';
 import 'mapbox-gl/src/css/mapbox-gl.css';
@@ -71,7 +71,6 @@ class ExplorerApp extends Component {
 
     this.state = {
       drawerIsOpen: false,
-      headerRef: null,
       pairLoading: false,
       pairError: null,
       pairDongleId: null,
@@ -79,7 +78,6 @@ class ExplorerApp extends Component {
     };
 
     this.handleDrawerStateChanged = this.handleDrawerStateChanged.bind(this);
-    this.updateHeaderRef = this.updateHeaderRef.bind(this);
     this.closePair = this.closePair.bind(this);
     this.closeBodyTeleop = this.closeBodyTeleop.bind(this);
   }
@@ -190,15 +188,9 @@ class ExplorerApp extends Component {
     });
   }
 
-  updateHeaderRef(ref) {
-    if (!this.state.headerRef) {
-      this.setState({ headerRef: ref });
-    }
-  }
-
   render() {
     const {
-      classes, currentRoute, devices, dispatch, dongleId, bodyTeleopOpen, selectedRouteId, pathname, profile,
+      classes, currentRoute, devices, dongleId, bodyTeleopOpen, selectedRouteId, pathname, profile,
     } = this.props;
     const { drawerIsOpen, pairLoading, pairError, pairDongleId, windowWidth } = this.state;
 
@@ -207,9 +199,6 @@ class ExplorerApp extends Component {
     const isLarge = noDevicesUpsell || windowWidth > 1080;
 
     const sidebarWidth = noDevicesUpsell ? 0 : Math.max(280, windowWidth * 0.2);
-    const headerHeight = this.state.headerRef
-      ? this.state.headerRef.getBoundingClientRect().height
-      : (windowWidth < 640 ? 111 : 66);
     let containerStyles = {};
     if (isLarge) {
       containerStyles = {
@@ -218,9 +207,6 @@ class ExplorerApp extends Component {
         marginLeft: sidebarWidth,
       };
     }
-    const drawerStyles = {
-      minHeight: `calc(100vh - ${headerHeight}px)`,
-    };
 
     return (
       <div className={classes.app}>
@@ -230,21 +216,18 @@ class ExplorerApp extends Component {
           <>
             <AppHeader
               drawerIsOpen={ drawerIsOpen }
-              viewingRoute={ Boolean(currentRoute) }
               showDrawerButton={ !isLarge }
               handleDrawerStateChanged={this.handleDrawerStateChanged}
-              forwardRef={ this.updateHeaderRef }
             />
             <AppDrawer
               drawerIsOpen={ drawerIsOpen }
               isPermanent={ isLarge }
               width={ sidebarWidth }
               handleDrawerStateChanged={this.handleDrawerStateChanged}
-              style={ drawerStyles }
             />
             <div className={ classes.window } style={ containerStyles }>
               { referralsOpen
-                ? <Referrals profile={profile} onBack={() => dispatch(push(dongleId ? `/${dongleId}` : '/'))} />
+                ? <Referrals profile={profile} />
                 : noDevicesUpsell
                 ? <NoDeviceUpsell />
                 : ((currentRoute || selectedRouteId) ? <DriveView /> : <Dashboard />)}
