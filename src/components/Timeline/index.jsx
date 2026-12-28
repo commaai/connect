@@ -121,6 +121,9 @@ const AlertStatusCodes = [
   'critical',
 ];
 
+const MIN_ZOOM_DRAG_PX = 3;
+const MIN_ZOOM_DRAG_MS = 200;
+
 function percentFromPointerEvent(ev) {
   const boundingBox = ev.currentTarget.getBoundingClientRect();
   const x = ev.pageX - boundingBox.left;
@@ -194,11 +197,8 @@ class Timeline extends Component {
   }
 
   handleClick(ev) {
-    const { dragging } = this.state;
-    if (!dragging || Math.abs(dragging[1] - dragging[0]) <= 3) {
-      const percent = percentFromPointerEvent(ev);
-      this.props.dispatch(seek(this.percentToOffset(percent)));
-    }
+    const percent = percentFromPointerEvent(ev);
+    this.props.dispatch(seek(this.percentToOffset(percent)));
   }
 
   handlePointerDown(ev) {
@@ -209,6 +209,7 @@ class Timeline extends Component {
     ev.preventDefault();
     document.addEventListener('pointerup', this.handlePointerUp);
     document.addEventListener('pointermove', this.handlePointerMove);
+    this.dragStartTime = ev.timeStamp;
     this.setState({ dragging: [ev.pageX, ev.pageX] });
   }
 
@@ -250,7 +251,9 @@ class Timeline extends Component {
     const startOffset = Math.round(this.percentToOffset(startPercent));
     const endOffset = Math.round(this.percentToOffset(endPercent));
 
-    if (Math.abs(dragging[1] - dragging[0]) > 3) {
+    const dragDistance = Math.abs(dragging[1] - dragging[0]);
+    const dragDuration = ev.timeStamp - this.dragStartTime;
+    if (dragDistance > MIN_ZOOM_DRAG_PX && dragDuration >= MIN_ZOOM_DRAG_MS) {
       const offset = currentOffset();
       if (offset < startOffset || offset > endOffset) {
         this.props.dispatch(seek(startOffset));
