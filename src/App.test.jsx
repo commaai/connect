@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryHistory } from 'history';
 
 import App from './App';
@@ -296,7 +296,9 @@ describe('whole-app behavior', () => {
     const timeline = await screen.findByRole('slider', { name: 'Drive timeline' });
     fireEvent.pointerDown(timeline, { button: 0, clientX: 200, pageX: 200 });
     fireEvent.pointerMove(document, { clientX: 700, pageX: 700 });
-    fireEvent.pointerUp(document, { button: 0, clientX: 700, pageX: 700 });
+    const pointerUp = createEvent.pointerUp(document, { button: 0, clientX: 700, pageX: 700 });
+    Object.defineProperty(pointerUp, 'timeStamp', { value: pointerUp.timeStamp + 500 });
+    fireEvent(document, pointerUp);
     await waitFor(() => expect(history.location.pathname).toMatch(new RegExp(`/${FIRST}/${RECENT_LOG}/\\d+/\\d+$`)));
     act(() => history.goBack());
     await waitFor(() => expect(history.location.pathname).toBe(`/${FIRST}/${RECENT_LOG}`));
